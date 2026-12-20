@@ -11,5 +11,6 @@ fn main() {
     var other: json_big::Number[>..] = []; assert(json_big::decode_exact(src, 2, other, p, off) == 0 && other[0].start == numbers[0].start && p.len == 0);
     for invalid in ["[1,]", "{\"x\":true,}", "[1 false]", "[\"\\u12\"]", "[\"\xff\"]", "true false", "+1", ".5", "null\x00"] { var path = str(""); assert(json_big::decode_exact(invalid, 4, other, path, off) != 0 && other.len == 2); }
     var deep = str(""); for j in 129 { deep.push(91); } for j in 129 { deep.push(93); } assert(json_big::decode_exact(deep, 128, other, p, off) == 2 && off == 128 && p.len == 256);
+    assert(json_big::decode_exact("{\"😀\":42}", 2, other, p, off) == 0);
     print("E2E OK");
 }
