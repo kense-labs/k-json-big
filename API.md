@@ -3,8 +3,13 @@
 建议导入名为 `json_big`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-decode_exact(input, options) -> Result
-big_diagnostic(error) -> Diagnostic
+decode_exact(src, limit, out, path, offset) -> i64
+big_diagnostic(rc) -> const u8[:]
+lexeme(src, num) -> const u8[:]
+is_integer(num) -> bool
+to_i64(src, num, out) -> bool
+to_u64(src, num, out) -> bool
+parse_exponent(src, num, out) -> bool
 ```
 
 | 契约 | 含义 |

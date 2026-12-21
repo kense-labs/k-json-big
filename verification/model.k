@@ -11,7 +11,16 @@ fn main() {
         var nums: json_big::Number[>..] = []; var path = str(""); var off = 0; let rc = json_big::decode_exact(s, limit, nums, path, off);
         let want = i < 6 && depth <= limit; var ok = nums.len == 0;
         if depth > limit { ok = ok && rc == 2 && off == limit && path.len == 2 * limit; }
-        else if want { ok = nums.len == 1 && nums[0].start == depth && nums[0].stop == depth + samples[i].len && nums[0].frac_digits == frac[i] && nums[0].negative == (i == 1 || i == 4) && path.len == 0; }
+        else if want {
+            var iv: i64 = 0; var uv: u64 = 0; var ev: i64 = 0;
+            ok = nums.len == 1 && nums[0].start == depth && nums[0].stop == depth + samples[i].len && nums[0].frac_digits == frac[i] && nums[0].negative == (i == 1 || i == 4) && path.len == 0;
+            ok = ok && json_big::lexeme(s, nums[0]) == samples[i];
+            if i == 0 { ok = ok && json_big::is_integer(nums[0]) && json_big::to_i64(s, nums[0], iv) && iv == 0 && json_big::to_u64(s, nums[0], uv) && uv == 0 && json_big::parse_exponent(s, nums[0], ev) && ev == 0; }
+            else if i == 1 { ok = ok && json_big::is_integer(nums[0]) && json_big::to_i64(s, nums[0], iv) && iv == 0 && !json_big::to_u64(s, nums[0], uv); }
+            else if i == 3 { ok = ok && !json_big::is_integer(nums[0]) && json_big::parse_exponent(s, nums[0], ev) && ev == 50; }
+            else if i == 4 { ok = ok && !json_big::is_integer(nums[0]) && json_big::parse_exponent(s, nums[0], ev) && ev == -9; }
+            else if i == 5 { ok = ok && json_big::is_integer(nums[0]) && !json_big::to_i64(s, nums[0], iv) && !json_big::to_u64(s, nums[0], uv); }
+        }
         else { ok = ok && rc == 1 && path[..] == expected[..]; }
         law(k, want, rc == 0, ok); k += 1;
     } } }

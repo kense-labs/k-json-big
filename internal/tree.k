@@ -45,7 +45,10 @@ inline fn find(nodes: const Node[:], keys: const u8[:], parent: i64, stop: i64, 
     while i >= 0 && i < stop && i < nlen { let nd = nodes[i]; if nd.key >= 0 && nd.key <= nd.end_key && nd.end_key <= klen && keys[nd.key..nd.end_key] == name { return i; } i = nd.next; }
     return -1;
 }
-inline fn index_key(keys: u8[>..]&, index: i64) { format(keys, index); }
+inline fn segment_index(path: u8[>..]&, index: i64) {
+    path.push(47);
+    if index >= 0 && index < 10 { path.push((48 + index) as u8); } else { format(path, index); }
+}
 recursive fn parse_one(s: const u8[:], p: i64&, budget: i64, parent: i64, key: i64, nodes: Node[>..]&, keys: u8[>..]&, path: u8[>..]&) -> i64 {
     let n = s.len; var i = skip_ws(s, p); p = i;
     if i < 0 || i >= n { return 1; }
@@ -61,7 +64,7 @@ recursive fn parse_one(s: const u8[:], p: i64&, budget: i64, parent: i64, key: i
                 let ks = keys[k..keys.len];
                 segment(path, ks); if find(nodes[..], keys[..], id, nodes.len, ks) >= 0 { return 3; }
                 i = skip_ws(s, p); p = i; if i < 0 || i >= n || s[i] != 58 { return 1; } i += 1; p = i;
-            } else { index_key(keys, count); segment(path, keys[k..keys.len]); }
+            } else { segment_index(path, count); }
             let rc = parse_one(s, p, budget - 1, id, k, nodes, keys, path); if rc != 0 { return rc; }
             i = skip_ws(s, p); p = i; if i < 0 || i >= n || (s[i] != 44 && s[i] != close) { return 1; }
             while path.len > saved { path.pop(); } count += 1;

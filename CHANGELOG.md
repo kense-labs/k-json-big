@@ -2,6 +2,14 @@
 
 All notable changes to `k-json-big` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `lexeme`, `is_integer`, `to_i64`, `to_u64`, and `parse_exponent` helpers for lossless number inspection and checked integer/exponent conversion.
+
+### Changed
+- Optimized array path formatting in `internal/tree.k` to avoid redundant key buffer writes.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
