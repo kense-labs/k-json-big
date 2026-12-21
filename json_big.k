@@ -2,7 +2,7 @@ namespace json_big;
 import std;
 import .internal.tree;
 struct Number { start: i64, stop: i64, negative: bool, frac_digits: i64, exponent_at: i64 }
-fn big_diagnostic(rc: i64) -> const u8[:] { return tree::message(rc); }
+inline fn big_diagnostic(rc: i64) -> const u8[:] { return tree::message(rc); }
 // Return exact lexeme spans in document order. No numerical conversion occurs.
 fn decode_exact(src: const u8[:], limit: i64, out: Number[>..]&, path: u8[>..]&, offset: i64&) -> i64 {
     var nodes: tree::Node[>..] = []; var keys = str(""); let rc = tree::parse(src, limit, nodes, keys, path, offset); if rc != 0 { return rc; }
